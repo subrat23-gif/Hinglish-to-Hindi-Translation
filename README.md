@@ -93,12 +93,3 @@ python phase2/evaluate.py outputs/phase2/mbart/validation_predictions.csv
 
 Metrics follow the revised Phase II problem statement: BLEU, normalized BLEU, METEOR and BERTScore F1 (FBERT), reported on a 0–100 scale. METEOR uses Hindi exact-token matching without English stemming/WordNet. Both hypotheses and references are back-transliterated and normalized for normalized BLEU. No classification confusion matrix is applicable to whole-sentence translation.
 
-## Limitations and reconstruction
-
-- The Phase I source was recovered from the matching train/predict versions of the original scripts. Optional BM25 was adapted from a separate experimental version. The original LaBSE/TF-IDF hybrid experiment is not included; the required pure LaBSE method is retained.
-- Phase I word alignment is proportional rather than manually annotated; the tagging model can only predict one vocabulary item per source word, cannot freely reorder words, and truncates long sequences at 128 subword tokens.
-- Retrieval returns training sentences rather than generating unseen translations.
-- mBART uses `hi_IN` for both sides as required; NLLB uses `hin_Deva` for both sides, as in the original training script. Roman Hinglish is noisy input and is not a separate supported language tag in these models.
-- Phase II consolidates the original standalone fine-tuning and generation scripts, correcting API typos, model paths, language tags and full-dataset prediction. The original Phase II preprocessing used an 80:10:10 split; this version uses 80:20 validation and accepts a separate external test set.
-- Original weights, datasets and evaluated results were not supplied, so no historical scores are claimed. This reconstruction requires training and evaluation before results can be reported.
-- The project is intended for source publication, not a reproduction of the exam submission archive. Publish course datasets or checkpoints only if permitted. The included example is for format demonstration and pipeline checks, not meaningful model evaluation.
