@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+outputs/
+models/
+pretrained_models/
+data/*.csv
+!data/example.csv
+*.safetensors
+*.bin
+*.pt
+*.joblib
+*.npy
